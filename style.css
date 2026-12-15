@@ -42,13 +42,13 @@ section{grid-template-columns:1fr 27%;gap:24px 4%}
 .bio p{max-width:72ch}
 .portrait{grid-area:1/2;position:relative;padding:5px}
 .portrait svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.portrait circle{fill:none;stroke:#ffac08;stroke-width:2;stroke-linecap:round;stroke-dasharray:100 100;animation:illuminate 2s ease-in-out both;filter:drop-shadow(0 0 1px #ffad00) drop-shadow(0 0 3px #ffbc36)}
+.portrait circle{fill:none;stroke:#ffac08;stroke-width:2;stroke-linecap:round;stroke-dasharray:100 100;animation:illuminate 2.6s ease-in-out both;filter:drop-shadow(0 0 1px #ffad00) drop-shadow(0 0 3px #ffbc36)}
 .portrait .core{stroke:#fffbd3;stroke-width:.8;filter:none}
-.spark{transform-origin:50% 50%;filter:drop-shadow(0 0 1px white) drop-shadow(0 0 2px #ffcc00) drop-shadow(0 0 4px #ff8700);animation:orbit 2s ease-in-out both,flash 2s linear both}
+.spark{transform-origin:50% 50%;filter:drop-shadow(0 0 1px white) drop-shadow(0 0 2px #ffcc00) drop-shadow(0 0 4px #ff8700);animation:orbit 2.6s ease-in-out both,flash 2.6s linear both}
 @keyframes illuminate{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 @keyframes orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @keyframes flash{0%,100%{opacity:0}6%,33%,39%,71%,77%,94%{opacity:1}36%,74%{opacity:.65}}
-@media(prefers-reduced-motion:reduce){.portrait circle{animation:none}.spark{display:none}}
+.portrait:not(.sweep) circle{animation:none}.portrait:not(.sweep) .spark{display:none}
 :root{--ink:#102940;--node:#175877;--edge:#c1d2d3;--glint:#dc8d06}
 .dark{--ink:#eef5ff;--node:#63eafd;--edge:#32475e;--glint:#ffcb57;color-scheme:dark}
 .dark body{background:#09182a;color:var(--ink)}
@@ -68,7 +68,7 @@ aside{margin:30px 0}
 #detail{border-left:2px solid var(--glint);padding-left:16px;margin:18px 0;font-size:17px}
 .portrait{border-radius:50%;transition:transform .25s,box-shadow .35s}
 .portrait:hover{box-shadow:0 0 36px #ffb11599}
-@media(max-width:900px){#net{opacity:.28}}
+@media(max-width:900px){#net{opacity:.62}}
 @media(max-width:460px){header,nav{gap:9px;font-size:13px}header>a{font-size:24px}#theme{width:30px;height:30px}}
 @media(prefers-reduced-motion:no-preference){
 .identity,article,.bio,footer{animation:arrive .65s backwards}
@@ -82,3 +82,7 @@ footer,article:nth-of-type(3){animation-delay:.3s}
  nav{margin-top:12px;gap:5px;font-size:clamp(11px,3.55vw,15px);flex-wrap:wrap}
  #theme{position:absolute;right:0;top:16px}
 }
+
+.portrait{cursor:pointer}
+#motion{width:32px;height:32px;padding:0;font-size:13px}
+@media(max-width:580px){#motion{position:absolute;right:46px;top:16px}}
