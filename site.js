@@ -35,29 +35,14 @@ addEventListener('DOMContentLoaded',()=>{
  }
  const photo=document.querySelector('.portrait'),motion=matchMedia('(prefers-reduced-motion: reduce)');
  const ctx=canvas.getContext('2d'),css=getComputedStyle(root);
- const control=document.createElement('button');
- control.id='motion';
- toggle.before(control);
- let enabled=!motion.matches;
- try{const value=localStorage.gtMotion;if(value)enabled=value==='on'}catch(e){}
- let raf,ready=false;
+ let ready=false;
  function sweep(){
-  if(!ready||!enabled||document.hidden)return;
+  if(!ready||document.hidden)return;
   photo.classList.remove('sweep');void photo.offsetWidth;
   photo.classList.add('sweep');
  }
- function syncMotion(){
-  control.textContent=enabled?'Ⅱ':'▶';
-  control.title=enabled?'Pause animations':'Play animations';
-  control.setAttribute('aria-label',control.title);
-  cancelAnimationFrame(raf);
-  photo.classList.remove('sweep');
-  if(enabled){sweep();raf=requestAnimationFrame(frame)}
-  else{photo.style.transform='';draw(0)}
- }
- control.onclick=()=>{enabled=!enabled;try{localStorage.gtMotion=enabled?'on':'off'}catch(e){}syncMotion()};
  photo.tabIndex=0;photo.setAttribute('role','button');photo.setAttribute('aria-label','Replay portrait glow');
- photo.onclick=()=>{if(!enabled)control.click();else sweep()};
+ photo.onclick=()=>{sweep()};
  photo.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();photo.click()}};
  const img=photo.querySelector('img');
  function start(){ready=true;sweep()}
@@ -99,15 +84,15 @@ addEventListener('DOMContentLoaded',()=>{
  function resize(){w=innerWidth;h=innerHeight;const d=Math.min(devicePixelRatio,2);canvas.width=w*d;canvas.height=h*d;ctx.scale(d,d);draw(0)}
  resize();addEventListener('resize',resize);
  function interact(e){
-  if(!enabled)return;
+  
   mx=e.clientX;my=e.clientY;if(e.pointerType==='touch')return;
   const box=photo.getBoundingClientRect(),x=(mx-box.left)/box.width-.5,y=(my-box.top)/box.height-.5;
-  photo.style.transform=Math.hypot(x,y)<.52?'perspective(600px) rotateX('+(-14*y)+'deg) rotateY('+14*x+'deg) scale(1.03)':''
+  photo.style.transform=!motion.matches && Math.hypot(x,y)<.52?'perspective(600px) rotateX('+(-14*y)+'deg) rotateY('+14*x+'deg) scale(1.03)':''
  }
  addEventListener('pointermove',interact);
  addEventListener('pointerdown',interact);
  document.documentElement.addEventListener('pointerleave',()=>{mx=my=-500;photo.style.transform=''});
- function frame(ms){if(!enabled)return;if(ms-last>30){draw(ms/1000);last=ms}raf=requestAnimationFrame(frame)}
- motion.onchange=()=>{enabled=!motion.matches;syncMotion()};
- syncMotion()
+ function frame(ms){if(ms-last>30){draw(motion.matches?0:ms/1000);last=ms}requestAnimationFrame(frame)}
+ requestAnimationFrame(frame)
 });
+

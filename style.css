@@ -84,5 +84,3 @@ footer,article:nth-of-type(3){animation-delay:.3s}
 }
 
 .portrait{cursor:pointer}
-#motion{width:32px;height:32px;padding:0;font-size:13px}
-@media(max-width:580px){#motion{position:absolute;right:46px;top:16px}}
